@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Hub</title>
+
+   
+
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            color: #333;
+        }
+
+        
+            header {
+    background: linear-gradient(135deg, #172554, #0077b6);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+        
+
+       nav {
+    background: linear-gradient(90deg, #1e40af, #0077b6);
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+       nav a {
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background-color: #dbeafe;
+        }
+
+        .hero h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+            color: #172554;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            padding: 12px 25px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .search-box {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .search-box input {
+            width: 60%;
+            max-width: 450px;
+            padding: 13px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 13px 20px;
+            background-color: #172554;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            margin-bottom: 25px;
+            color: #172554;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            width: 250px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.5;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #searchMessage {
+            margin-top: 15px;
+            color: #172554;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .search-box input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+        }
+   /* Card Hover Animation */
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+} /* Navigation Design */
+nav a {
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #023e8a;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Design */
+button, .btn {
+    background-color: #0077b6;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #023e8a;
+    transform: translateY(-3px);
+}
+
+/* Heading Design */
+h2 {
+    color: #0077b6;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}/* Mobile Responsive Design */
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}/* Dark Mode Design */
+body.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+    background-color: #1f1f1f;
+}
+
+body.dark-mode .card {
+    background-color: #252525;
+    color: white;
+}
+
+body.dark-mode h2 {
+    color: #48cae4;
+}</style>
+</head>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+}
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+}
+
+</script><body><button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+    <header>
+        <h1>Knowledge Hub</h1>
+        <p>Your Gateway to Knowledge</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#articles">Articles</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="hero" id="home">
+        <h2>Welcome to Knowledge Hub</h2>
+        <p>Explore the world of knowledge and discover something new.</p>
+        <button onclick="goToCategories()">Explore Now</button>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for knowledge..."
+        >
+
+        <button onclick="searchCategories()">Search</button>
+
+        <p id="searchMessage"></p>
+    </div>
+
+    <section id="categories">
+        <h2>Explore Categories</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <h3>Science</h3>
+                <p>Discover scientific facts and amazing discoveries.</p>
+               <a href="science.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>Technology</h3>
+                <p>Learn about modern technology and innovations.</p>
+                <a href="technology.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>History</h3>
+                <p>Explore historical events and ancient civilizations.</p>
+                <a href="history.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>Geography</h3>
+                <p>Discover countries, oceans, mountains and the Earth.</p>
+                <a href="geography.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>Computer</h3>
+                <p>Learn computer basics, programming and coding.</p>
+                <a href="computer.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>General Knowledge</h3>
+                <p>Increase your knowledge about the world.</p>
+                <a href="general-knowledge.html">Read More</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="articles">
+        <h2>Latest Articles</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <h3>Artificial Intelligence</h3>
+                <p>Learn how AI is changing our world.</p>
+                <a href="artificial-intelligence.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>Solar System</h3>
+                <p>Explore planets, stars and our universe.</p>
+                <a href="solar-system.html">Read More</a>
+            </div>
+
+            <div class="card">
+                <h3>History of Internet</h3>
+                <p>Discover how the internet began.</p>
+                <a href="history-of-internet.html">Read More</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Knowledge Hub</h2>
+        <p>
+            Knowledge Hub is an educational platform where people
+            can explore different subjects and learn new things.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2027 Knowledge Hub | All Rights Reserved</p>
+    </footer>
+
+    <script>
+
+        function goToCategories() {
+            document.getElementById("categories").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function searchCategories() {
+
+            let input = document.getElementById("searchInput").value;
+
+            let searchText = input.toLowerCase().trim();
+
+            let cards = document.querySelectorAll("#categories .card");
+
+            let found = 0;
+
+            cards.forEach(function(card) {
+
+                let categoryName = card.querySelector("h3").innerText.toLowerCase();
+
+                if (categoryName.includes(searchText) && searchText !== "") {
+
+                    card.style.display = "block";
+                    found++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            let message = document.getElementById("searchMessage");
+
+            if (searchText === "") {
+
+                message.innerText = "Please enter something to search.";
+
+            } else if (found > 0) {
+
+                message.innerText = found + " result(s) found!";
+
+                document.getElementById("categories").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            } else {
+
+                message.innerText = "No matching category found.";
+
+            }
+
+        }
+
+    function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+}
+
+// Page load hole saved theme check korbe
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+}</script>
+
+</body>
+</html>
